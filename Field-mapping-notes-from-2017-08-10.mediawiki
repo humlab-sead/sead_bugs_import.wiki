@@ -1,4 +1,6 @@
-Notes authored by Phil and Toby to help guide the ingestion routine using Postgres functions. Later used by Erik for rewrite in Java.
+Notes authored by Phil and Toby to help guide the ingestion routine using Postgres functions. Later used by Erik for rewrite in Java. There is a mindmup version... which will appear somewhere here later.
+
+NOTE: This needs formatting! Trying to figure out how to paste from Word with formatting...
 
 INDEX
 Notes:
