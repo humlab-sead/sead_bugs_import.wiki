@@ -16,23 +16,15 @@ You will need the following:
 - [ ] A database system user with somewhat elevated privileges (create database).
 - [ ] A window of time where the SEAD staging database is frozen.
 
-### Preparation
-The following assumes that you are logged on to the SEAD produciton server. 
-- [ ] Use `git clone` or `git pull` to check out the latest versions of `sead_change_control` and `sead_bugs_import`. To replace the existing repositories, you can execute the following commands:
-```bash
-% mkdir -p ~/source && cd ~/source && rm -rf sead_change_control sead_bugs_import
-% git clone https://github.com/humlab-sead/sead_change_control.git
-% git clone https://github.com/humlab-sead/sead_bugs_import.gi
-```
+### Setup Bugs import
+
 - [ ] Create a new Bugs SEAD staging database. Note this will overwrite the target database! Normally you would want to use current production database as the source. If there are pending change requests can will affect the Bugs import, then it would be better to use the current (soon-to-be production) staging database where those changes have already been deployed.
 
 ```bash
 ~/source/sead_change_control$ ./copydb.sh --source sead_production --target sead_staging_bugs --force --sync-sequences
 ```
-- [ ] Make sure that the Bugs Import docker image is up-to-date:
-```bash
-~/source/sead_bugs_import/docker$ make
-```
+- [ ] Make sure that the Bugs Import docker image is up-to-date. Otherwise compile a new one!
+
 - [ ] Set Bugs configuration elements used by the import system. These settings can be specified as environment variables passed on to the Docker image. You can specify these variables as variables in the host system, or in a `.env` file residing in the import directory.
 ```bash
 BUGSIMPORT_DBHOST=name-of-sead-production-server
@@ -43,3 +35,21 @@ BUGSIMPORT_DBPASSWORD=database-password
 ```
 
 
+#### Appendix
+
+#### Optional: Compile Bugs import Docker image from source
+
+The following assumes that you are logged on to the SEAD production server.  Note that these
+- [ ] Use `git` fetch the latest versions of `sead_bugs_import`. If you have the code on disk than go to that folder and execute:
+```bash
+~/source/sead_bugs_import% git pull
+```
+If you don't have the code on disk you can execute:
+```bash
+~% mkdir -p ~/source && cd ~/source
+~/source% git clone https://github.com/humlab-sead/sead_bugs_import.git
+```
+- [ ] Go to the `docker` folder and build the Docker image.
+```bash
+~/source/sead_bugs_import/docker$ make
+```
