@@ -24,8 +24,15 @@ The following assumes that you are logged on to the SEAD produciton server.
 % git clone https://github.com/humlab-sead/sead_change_control.git
 % git clone https://github.com/humlab-sead/sead_bugs_import.gi
 ```
-- [ ] Create a new SEAD staging database. Note this will overwrite current staging!
+- [ ] Create a new Bugs SEAD staging database. Note this will overwrite the target database! Normally you would want to use current production database as the source. If there are pending change requests can will affect the Bugs import, then it would be better to use the current (soon-to-be production) staging database where those changes have already been deployed.
 
 ```bash
-./copydb.sh --source sead_production --target sead_staging --force --sync-sequences
+~/source/sead_change_control$ ./copydb.sh --source sead_production --target sead_staging_bugs --force --sync-sequences
 ```
+- [ ] Make sure that the Bugs Import docker image is up-to-date:
+```bash
+~/source/sead_bugs_import/docker$ make
+```
+
+
+
