@@ -17,7 +17,13 @@ You will need the following:
 - [ ] A window of time where the SEAD staging database is frozen.
 
 ### Preparation
-
+The following assumes that you are logged on to the SEAD produciton server. 
+- [ ] Use `git clone` or `git pull` to check out the latest versions of `sead_change_control` and `sead_bugs_import`. To replace the existing repositories, you can execute the following commands:
+```bash
+% mkdir -p ~/source && cd ~/source && rm -rf sead_change_control sead_bugs_import
+% git clone https://github.com/humlab-sead/sead_change_control.git
+% git clone https://github.com/humlab-sead/sead_bugs_import.gi
+```
 - [ ] Create a new SEAD staging database. Note this will overwrite current staging!
 
 ```bash
