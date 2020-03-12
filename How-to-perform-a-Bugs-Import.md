@@ -33,6 +33,13 @@ The following assumes that you are logged on to the SEAD produciton server.
 ```bash
 ~/source/sead_bugs_import/docker$ make
 ```
-
+- [ ] Set Bugs configuration elements used by the import system. These settings can be specified as environment variables passed on to the Docker image. You can specify these variables as variables in the host system, or in a `.env` file residing in the import directory.
+```bash
+BUGSIMPORT_DBHOST=name-of-sead-production-server
+BUGSIMPORT_DBPORT=5432
+BUGSIMPORT_DBNAME=target-staging-database
+BUGSIMPORT_DBUSER=database-user
+BUGSIMPORT_DBPASSWORD=database-password
+```
 
 
