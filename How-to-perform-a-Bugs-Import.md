@@ -3,10 +3,6 @@
 
 This guide gives instructions on how to perform a complete Bugs import; starting from downloading the BugsCEP database and all the way to committing an incremental data change to the SEAD staging databas via the SEAD change control system.
 
-### Overview of steps
-
-1. xxx
-
 ### Prerequisites
 
 You will need the following:
@@ -27,13 +23,16 @@ Create a new Bugs SEAD staging database. Note that this will overwrite the targe
 
 - [ ] Make sure that the Bugs Import docker image is up-to-date. If not you need to compile a new image using instructions in appendix.
 - [ ] Download the `bugsimport` script (put it in a separate folder of your chosing).
+
 ```bash
 wget https://raw.githubusercontent.com/humlab-sead/sead_bugs_import/master/docker/bugsimport
 chmod +x bugsimport
 ```
+
 ### Run the Bugs import
 Use the `bugsimport`script to run an import:
-``´bash
+
+``´txt
 usage: bugsimport [--host HOSTNAME ] [--database NAME] [--port PORT] [--user DATABASE-USER ] [--image IMAGE-NAME ] [--sync-sequences] MDB-FILE
     --host HOSTNAME                Name of target database server
     --database NAME                Name of target database
@@ -42,7 +41,9 @@ usage: bugsimport [--host HOSTNAME ] [--database NAME] [--port PORT] [--user DAT
     --image IMAGE-NAME             Docker image (default humlab/bugsimport:latest)
     --sync-sequences               If specified, then all databases sequences are reset on target database (default not set) 
       MDB-FILE                     Latest BugsCEP MS Access Database (the data database)
+
 ```
+
 The following variables need to be set either as command line options, environment variables or set in a .env file that resides in the same folder as the `bugsimport` script.
 ```bash
 BUGSIMPORT_DBHOST=name-of-sead-production-server
