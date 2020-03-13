@@ -16,14 +16,18 @@ You will need the following:
 - [ ] A database system user with somewhat elevated privileges (create database).
 - [ ] A window of time where the SEAD staging database is frozen.
 
-### Setup Bugs import
+### Create target database
 
-- [ ] Create a new Bugs SEAD staging database. Note this will overwrite the target database! Normally you would want to use current production database as the source. If there are pending change requests can will affect the Bugs import, then it would be better to use the current (soon-to-be production) staging database where those changes have already been deployed.
+Create a new Bugs SEAD staging database. Note this will overwrite the target database! Normally you would want to use current production database as the source. If there are pending change requests can will affect the Bugs import, then it would be better to use the current (soon-to-be production) staging database where those changes have already been deployed.
 
 ```bash
 ~/source/sead_change_control$ ./copydb.sh --source sead_production --target sead_staging_bugs --force --sync-sequences
 ```
-- [ ] Make sure that the Bugs Import docker image is up-to-date. Otherwise compile a new one!
+### Update `bugsimport` script
+
+- [ ] Make sure that the Bugs Import docker image is up-to-date. Otherwise compile a new one! (See appendix)
+
+### Setup configuration elements
 
 - [ ] Set Bugs configuration elements used by the import system. These settings can be specified as environment variables passed on to the Docker image. You can specify these variables as variables in the host system, or in a `.env` file residing in the import directory.
 ```bash
