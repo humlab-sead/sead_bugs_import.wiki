@@ -19,6 +19,7 @@ Create a new Bugs SEAD staging database. Note that this will overwrite the targe
 ```bash
 ~/source/sead_change_control$ ./copydb.sh --source sead_production --target sead_staging_bugs --force --sync-sequences
 ```
+
 ### Update Docker image and the `bugsimport` script
 
 - [ ] Make sure that the Bugs Import docker image is up-to-date. If not you need to compile a new image using instructions in appendix.
