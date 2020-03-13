@@ -18,18 +18,19 @@ You will need the following:
 
 ### Create target database
 
-Create a new Bugs SEAD staging database. Note this will overwrite the target database! Normally you would want to use current production database as the source. If there are pending change requests can will affect the Bugs import, then it would be better to use the current (soon-to-be production) staging database where those changes have already been deployed.
+Create a new Bugs SEAD staging database. Note that this will overwrite the target database. Normally you would want to use current production database as the source. If there are pending change requests that can affect the Bugs import, then it would be better to use the current, soon-to-be-production, staging database where those changes have been deployed.
 
 ```bash
 ~/source/sead_change_control$ ./copydb.sh --source sead_production --target sead_staging_bugs --force --sync-sequences
 ```
 ### Update `bugsimport` script
 
-- [ ] Make sure that the Bugs Import docker image is up-to-date. Otherwise compile a new one! (See appendix)
+- [ ] Make sure that the Bugs Import docker image is up-to-date. Otherwise compile a new one using instructions in appendix.
 
 ### Setup configuration elements
 
-- [ ] Set Bugs configuration elements used by the import system. These settings can be specified as environment variables passed on to the Docker image. You can specify these variables as variables in the host system, or in a `.env` file residing in the import directory.
+- [ ] Set the mandatory configuration elements used by the Bugs import system. These settings must be specified as environment variables passed on to the Docker image, either as environment variables set on the host system, or in a `.env` file residing in the import directory from where you start the import.
+
 ```bash
 BUGSIMPORT_DBHOST=name-of-sead-production-server
 BUGSIMPORT_DBPORT=5432
@@ -37,7 +38,6 @@ BUGSIMPORT_DBNAME=target-staging-database
 BUGSIMPORT_DBUSER=database-user
 BUGSIMPORT_DBPASSWORD=database-password
 ```
-
 
 #### Appendix
 
