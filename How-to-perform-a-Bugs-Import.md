@@ -61,7 +61,7 @@ You can download the latest database as follows:
 wget https://www.bugscep.com/downloads/bugsdata.zip
 unzip bugsdata.zip
 ```
-#### Appendix: Compile Docker image from source
+### Appendix: Compile Docker image from source
 
 The following assumes that you are logged on to the SEAD production server.  Note that these
 - [ ] Use `git` fetch the latest versions of `sead_bugs_import`. If you have the code on disk than go to that folder and execute:
