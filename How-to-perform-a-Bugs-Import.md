@@ -27,9 +27,14 @@ Create a new Bugs SEAD staging database. Note that this will overwrite the targe
 
 - [ ] Make sure that the Bugs Import docker image is up-to-date. Otherwise compile a new one using instructions in appendix.
 
-### Setup configuration elements
+### Run the Bugs import
 
-- [ ] Set the mandatory configuration elements used by the Bugs import system. These settings must be specified as environment variables passed on to the Docker image, either as environment variables set on the host system, or in a `.env` file residing in the import directory from where you start the import.
+- [ ] Download the `bugsimport` script.
+```bash
+% wget https://raw.githubusercontent.com/humlab-sead/sead_bugs_import/master/docker/bugsimport
+% chmod +x bugsimport
+```
+- [ ] Set the mandatory configuration elements used by the Bugs import script (and docker image). These settings must be specified as environment variables passed on to the Docker image, either as environment variables set on the host system, or in a `.env` file residing in the import directory from where you start the import. You can also specify the values as command line options to the `bugsimport` script.
 
 ```bash
 BUGSIMPORT_DBHOST=name-of-sead-production-server
@@ -38,7 +43,7 @@ BUGSIMPORT_DBNAME=target-staging-database
 BUGSIMPORT_DBUSER=database-user
 BUGSIMPORT_DBPASSWORD=database-password
 ```
-
+The import script reads the files
 #### Appendix
 
 #### Optional: Compile Bugs import Docker image from source
