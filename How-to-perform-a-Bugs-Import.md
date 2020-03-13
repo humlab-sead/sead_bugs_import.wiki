@@ -23,19 +23,20 @@ Create a new Bugs SEAD staging database. Note that this will overwrite the targe
 ```bash
 ~/source/sead_change_control$ ./copydb.sh --source sead_production --target sead_staging_bugs --force --sync-sequences
 ```
-### Update `bugsimport` script
+### Update Docker image and the `bugsimport` script
 
-- [ ] Make sure that the Bugs Import docker image is up-to-date. Otherwise compile a new one using instructions in appendix.
-
-### Run the Bugs import
-
-- [ ] Download the `bugsimport` script.
+- [ ] Make sure that the Bugs Import docker image is up-to-date. If not you need to compile a new image using instructions in appendix.
+- [ ] Download the `bugsimport` script (put it in a separate folder of your chosing).
 ```bash
-% wget https://raw.githubusercontent.com/humlab-sead/sead_bugs_import/master/docker/bugsimport
-% chmod +x bugsimport
+wget https://raw.githubusercontent.com/humlab-sead/sead_bugs_import/master/docker/bugsimport
+chmod +x bugsimport
 ```
-- [ ] Set the mandatory configuration elements used by the Bugs import script (and docker image). These settings must be specified as environment variables passed on to the Docker image, either as environment variables set on the host system, or in a `.env` file residing in the import directory from where you start the import. You can also specify the values as command line options to the `bugsimport` script.
-
+### Run the Bugs import
+Use the `bugsimport`script to run an import:
+``´bash
+usage: bugsimport [--database NAME] [--port PORT] [--user DATABASE-USER ] [--image IMAGE-NAME ] [--sync-sequences]
+```
+The following variables need to be set either as command line options, environment variables or set in a .env file that resides in the same folder as the `bugsimport` script.
 ```bash
 BUGSIMPORT_DBHOST=name-of-sead-production-server
 BUGSIMPORT_DBPORT=5432
@@ -43,6 +44,10 @@ BUGSIMPORT_DBNAME=target-staging-database
 BUGSIMPORT_DBUSER=database-user
 BUGSIMPORT_DBPASSWORD=database-password
 ```
+
+- [ ] Set the mandatory configuration elements used by the Bugs import script (and docker image). These settings must be specified as environment variables passed on to the Docker image, either as environment variables set on the host system, or in a `.env` file residing in the import directory from where you start the import. You can also specify the values as command line options to the `bugsimport` script.
+
+
 The import script reads the files
 #### Appendix
 
