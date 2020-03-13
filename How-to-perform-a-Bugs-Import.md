@@ -34,7 +34,14 @@ chmod +x bugsimport
 ### Run the Bugs import
 Use the `bugsimport`script to run an import:
 ``´bash
-usage: bugsimport [--database NAME] [--port PORT] [--user DATABASE-USER ] [--image IMAGE-NAME ] [--sync-sequences]
+usage: bugsimport [--host HOSTNAME ] [--database NAME] [--port PORT] [--user DATABASE-USER ] [--image IMAGE-NAME ] [--sync-sequences] MDB-FILE
+    --host HOSTNAME                Name of target database server
+    --database NAME                Name of target database
+    --port PORT                    Database port (default 5432)
+    --user DATABASE-USER           Database user
+    --image IMAGE-NAME             Docker image (default humlab/bugsimport:latest)
+    --sync-sequences               If specified, then all databases sequences are reset on target database (default not set) 
+      MDB-FILE                     Latest BugsCEP MS Access Database (the data database)
 ```
 The following variables need to be set either as command line options, environment variables or set in a .env file that resides in the same folder as the `bugsimport` script.
 ```bash
@@ -44,14 +51,12 @@ BUGSIMPORT_DBNAME=target-staging-database
 BUGSIMPORT_DBUSER=database-user
 BUGSIMPORT_DBPASSWORD=database-password
 ```
-
-- [ ] Set the mandatory configuration elements used by the Bugs import script (and docker image). These settings must be specified as environment variables passed on to the Docker image, either as environment variables set on the host system, or in a `.env` file residing in the import directory from where you start the import. You can also specify the values as command line options to the `bugsimport` script.
-
-
-The import script reads the files
-#### Appendix
-
-#### Optional: Compile Bugs import Docker image from source
+You can download the latest database as follows:
+``´bash
+wget https://www.bugscep.com/downloads/bugsdata.zip
+unzip bugsdata.zip
+```
+#### Appendix: Compile Docker image from source
 
 The following assumes that you are logged on to the SEAD production server.  Note that these
 - [ ] Use `git` fetch the latest versions of `sead_bugs_import`. If you have the code on disk than go to that folder and execute:
