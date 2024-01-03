@@ -17,7 +17,7 @@ You will need the following:
 Create a new Bugs SEAD staging database. Note that this will overwrite the target database. Normally you would want to use current production database as the source. If there are pending change requests that can affect the Bugs import, then it would be better to use the current, soon-to-be-production, staging database where those changes have been deployed.
 
 ```bash
-~/source/sead_change_control$ ./copydb.sh --source sead_production --target sead_staging_bugs --force --sync-sequences
+bin/copy-database --source sead_production --target sead_staging_bugs --force --sync-sequences
 ```
 
 ### Update Docker image and the `bugsimport` script
